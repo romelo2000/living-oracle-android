@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living Oracle — карманная Книга Перемен</title>
+<meta name="description" content="Живая Книга Перемен на Android: персональный образ дня, ритуал вопроса, карта рождения. Полностью офлайн, без рекламы и регистрации.">
+<link rel="icon" type="image/png" href="images/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ecdd;
+    --paper2: #ece2cd;
+    --ink: #211d16;
+    --ink-soft: #4a4335;
+    --gold: #a8842e;
+    --cinnabar: #a03228;
+    --night: #17140f;
+    --bone: #e8ddc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    min-height: 96vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(168,132,46,.14), transparent 60%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+    position: relative;
+    padding: 60px 20px 80px;
+  }
+  .hero .seal {
+    width: 128px; height: 128px; border-radius: 26px;
+    box-shadow: 0 14px 44px rgba(160,50,40,.35), 0 2px 10px rgba(0,0,0,.18);
+    margin-bottom: 34px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 68px);
+    font-weight: 600;
+    letter-spacing: .01em;
+    line-height: 1.08;
+  }
+  .hero h1 .zh { font-family: 'Noto Serif SC', serif; color: var(--cinnabar); font-weight: 600; }
+  .hero .tagline {
+    font-size: clamp(19px, 2.6vw, 25px);
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 18px;
+    max-width: 620px;
+  }
+  .hero .hexlines { margin: 34px 0 10px; opacity: .85; }
+  .btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 16px 44px;
+    background: var(--ink);
+    color: var(--bone);
+    text-decoration: none;
+    font-size: 21px;
+    letter-spacing: .04em;
+    border-radius: 4px;
+    transition: transform .18s ease, box-shadow .18s ease;
+    box-shadow: 0 6px 22px rgba(33,29,22,.28);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(33,29,22,.36); }
+  .btn .small { display: block; font-size: 13px; opacity: .65; letter-spacing: .06em; margin-top: 2px; }
+  .badges { margin-top: 26px; font-size: 15px; color: var(--ink-soft); letter-spacing: .03em; }
+  .badges span { margin: 0 10px; white-space: nowrap; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 96px 0; }
+  section.dark { background: var(--night); color: var(--bone); }
+  section.dark h2, section.dark h3 { color: var(--bone); }
+  section.dark p, section.dark li { color: #cfc4aa; }
+  h2 {
+    font-size: clamp(30px, 4.6vw, 44px);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  h2 .zh { font-family: 'Noto Serif SC', serif; color: var(--cinnabar); }
+  .sub {
+    text-align: center;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 20px;
+    margin-bottom: 54px;
+  }
+  .dark .sub { color: #9d9276; }
+  p.lead { font-size: 22px; max-width: 760px; margin: 0 auto 22px; text-align: center; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 30px; } }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+    margin-top: 10px;
+  }
+  .card {
+    background: rgba(255,252,244,.55);
+    border: 1px solid rgba(168,132,46,.28);
+    border-radius: 8px;
+    padding: 30px 28px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(33,29,22,.14); }
+  .dark .card { background: rgba(232,221,196,.05); border-color: rgba(168,132,46,.35); }
+  .card h3 { font-size: 23px; margin-bottom: 10px; font-weight: 600; }
+  .card h3 .zh { font-family: 'Noto Serif SC', serif; color: var(--gold); margin-right: 8px; }
+  .card p { font-size: 17.5px; color: var(--ink-soft); }
+  .dark .card p { color: #c5b995; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery {
+    display: flex; gap: 22px;
+    overflow-x: auto;
+    padding: 10px 4px 30px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gallery::-webkit-scrollbar { height: 8px; }
+  .gallery::-webkit-scrollbar-thumb { background: rgba(168,132,46,.4); border-radius: 4px; }
+  .shot {
+    flex: 0 0 auto;
+    width: 240px;
+    scroll-snap-align: center;
+    border-radius: 18px;
+    box-shadow: 0 16px 42px rgba(0,0,0,.35);
+    border: 1px solid rgba(168,132,46,.3);
+  }
+  .shot img { width: 100%; display: block; border-radius: 18px; }
+  .shot figcaption { text-align: center; font-size: 15px; margin-top: 10px; color: #9d9276; font-style: italic; }
+
+  /* ---------- COMPARE ---------- */
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 17.5px;
+  }
+  table.cmp th, table.cmp td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(168,132,46,.25);
+  }
+  table.cmp th { font-weight: 600; font-size: 16px; letter-spacing: .04em; color: var(--ink-soft); }
+  table.cmp th:first-child { width: 34%; }
+  table.cmp td:first-child { font-weight: 500; }
+  .yes { color: #3d6b35; font-weight: 600; }
+  .no { color: #a03228; }
+  .cmp .us { background: rgba(168,132,46,.10); }
+  .table-scroll { overflow-x: auto; }
+
+  /* ---------- STORY ---------- */
+  .story { max-width: 720px; margin: 0 auto; font-size: 20px; }
+  .story p { margin-bottom: 20px; }
+  .story .drop::first-letter {
+    font-size: 64px;
+    line-height: .85;
+    float: left;
+    padding: 6px 12px 0 0;
+    color: var(--cinnabar);
+    font-weight: 600;
+  }
+  blockquote {
+    border-left: 3px solid var(--cinnabar);
+    padding: 6px 0 6px 22px;
+    margin: 34px 0;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-soft);
+  }
+  .dark blockquote { color: #c5b995; }
+
+  /* ---------- DOWNLOAD ---------- */
+  .dl { text-align: center; }
+  .dl .ver { margin-top: 16px; font-size: 15px; color: #9d9276; letter-spacing: .04em; }
+  .reqs { margin-top: 34px; font-size: 16.5px; color: #b7ab8c; }
+  .reqs b { color: var(--bone); font-weight: 600; }
+
+  footer {
+    background: var(--night);
+    color: #8d8268;
+    text-align: center;
+    padding: 44px 20px;
+    font-size: 15.5px;
+    border-top: 1px solid rgba(168,132,46,.25);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .zh { font-family: 'Noto Serif SC', serif; }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img class="seal" src="images/icon-512.png" alt="Печать Living Oracle — гексаграмма Небо">
+  <h1>Living Oracle<br><span class="zh">易經</span> карманная Книга Перемен</h1>
+  <p class="tagline">Не гадание. Зеркало момента — каждый день, в вашем кармане.</p>
+
+  <svg class="hexlines" width="150" height="96" viewBox="0 0 150 96" fill="none">
+    <rect x="10" y="4"  width="130" height="8" rx="2" fill="#a8842e"/>
+    <rect x="10" y="20" width="58"  height="8" rx="2" fill="#a8842e"/><rect x="82" y="20" width="58" height="8" rx="2" fill="#a8842e"/>
+    <rect x="10" y="36" width="130" height="8" rx="2" fill="#a8842e"/>
+    <rect x="10" y="52" width="58"  height="8" rx="2" fill="#a8842e"/><rect x="82" y="52" width="58" height="8" rx="2" fill="#a8842e"/>
+    <rect x="10" y="68" width="130" height="8" rx="2" fill="#a8842e"/>
+    <rect x="10" y="84" width="58"  height="8" rx="2" fill="#a8842e"/><rect x="82" y="84" width="58" height="8" rx="2" fill="#a8842e"/>
+    <circle cx="146" cy="24" r="4" fill="#a03228"/>
+  </svg>
+
+  <a class="btn" href="https://github.com/romelo2000/living-oracle/releases/latest/download/LivingOracle-1.0-release.apk">
+    Скачать для Android
+    <span class="small">APK · 1.2 МБ · версия 1.0</span>
+  </a>
+  <div class="badges">
+    <span>◈ полностью офлайн</span>
+    <span>◈ без рекламы</span>
+    <span>◈ без регистрации</span>
+    <span>◈ на русском</span>
+  </div>
+</header>
+
+<!-- ================= IDEA ================= -->
+<section id="idea">
+  <div class="wrap">
+    <h2>Три тысячи лет мудрости — <span class="zh">一</span> один взгляд в день</h2>
+    <p class="sub">В чём идея</p>
+    <div class="story">
+      <p class="drop">Книга Перемен — И Цзин — старейший текст китайской традиции. Ей три тысячи лет, и всё это время ею пользовались одинаково: задаёшь вопрос, бросаешь монеты или стебли, получаешь ответ. Справочник. Консультант по случаю.</p>
+      <p>Living Oracle переворачивает это отношение. Оракул здесь — не справочник, а <em>спутник</em>. Каждое утро приложение смотрит на дату, на вашу карту рождения и говорит: сегодня — такой-то образ, вот его смысл для вас. Не предсказание будущего, а <strong>зеркало момента</strong>: на что обратить внимание, какое качество дня развернуть, от чего воздержаться.</p>
+      <blockquote>«Когда перед тобой зеркало — ты не спрашиваешь его о будущем.<br>Ты смотришь, чтобы идти дальше собранным».</blockquote>
+      <p>А когда приходит настоящий вопрос — тот, что не отпускает, — есть ритуал. Шесть прикосновений, линии рождаются одна за другой, снизу вверх, как росли они на панцирях черепах три тысячи лет назад. Можно бросить настоящие монеты у себя на столе и ввести результат руками — приложение станет толкователем, а не заменой живого жребия.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="dark" id="features">
+  <div class="wrap">
+    <h2>Что внутри</h2>
+    <p class="sub">Семь разделов — от утреннего образа до карты рождения</p>
+    <div class="feature-grid">
+      <div class="card">
+        <h3><span class="zh">日</span>Образ дня</h3>
+        <p>Персональный образ каждого дня — гексаграмма, рождённая из даты и вашей карты. Утреннее напоминание в 10:00, вечерний итог в 22:00. Тихая практика вместо ленты новостей.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">問</span>Ритуал вопроса</h3>
+        <p>Шесть прикосновений — и гексаграмма рождается у вас на глазах, линия за линией. Меняющиеся линии отмечены киноварью, переход к образу будущего показан целиком. Математика — классическая, по вероятностям стеблей тысячелистника.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">幣</span>Настоящие монеты</h3>
+        <p>Бросили три монеты на столе? Введите шесть бросков вручную — приложение построит гексаграмму и прочитает её. Живой жребий остаётся вашим, толкование — на нас.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">命</span>Карта рождения</h3>
+        <p>Четыре столпа судьбы по китайской солнечной календарии, ваш архетип из 64, элементный баланс, десятилетние циклы удачи — с подсветкой того, в котором вы живёте сейчас.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">書</span>Книга и триграммы</h3>
+        <p>Все 64 гексаграммы с построчными толкованиями и восемь триграмм как живые силы: образ, природа, качество, совет. Уважительное «вы» — во всех текстах без исключения.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">徑</span>Паттерны пути</h3>
+        <p>Дневник ваших вопросов сам становится зеркалом: какие стихии вам отвечает Оракул, какие гексаграммы возвращаются. Закономерности, которые невозможно увидеть изнутри одного дня.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">音</span>Эмбиент</h3>
+        <p>Тихий процедурный звук: редкие колокольчики пентатоники гун над дыханием ветра. Никаких файлов и стримов — музыка рождается в моменте и по умолчанию выключена.</p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">隱</span>Приватность как принцип</h3>
+        <p>У приложения нет разрешения на интернет. Совсем. Ваши вопросы, дата рождения, дневник — всё живёт только в телефоне. Нам нечего собирать и некуда отправлять.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <h2>Как это выглядит</h2>
+    <p class="sub">Чернила и рисовая бумага, золото и киноварь — в двух темах</p>
+    <div class="gallery">
+      <figure class="shot"><img src="screenshots/01-dom-temny.png" alt="Дом — тёмная тема"><figcaption>Дом · приветствие</figcaption></figure>
+      <figure class="shot"><img src="screenshots/02-obraz-dnya.png" alt="Образ дня"><figcaption>Образ дня</figcaption></figure>
+      <figure class="shot"><img src="screenshots/03-ritual.png" alt="Ритуал"><figcaption>Ритуал · линии рождаются</figcaption></figure>
+      <figure class="shot"><img src="screenshots/04-rasklad.png" alt="Расклад"><figcaption>Расклад · переход</figcaption></figure>
+      <figure class="shot"><img src="screenshots/05-put-portret.png" alt="Карта рождения"><figcaption>Путь · карта рождения</figcaption></figure>
+      <figure class="shot"><img src="screenshots/06-cikly.png" alt="Циклы"><figcaption>Циклы десятилетий</figcaption></figure>
+      <figure class="shot"><img src="screenshots/07-kniga.png" alt="Книга"><figcaption>Книга · 64 образа</figcaption></figure>
+      <figure class="shot"><img src="screenshots/08-dom-svetly.png" alt="Дом — светлая тема"><figcaption>Дом · светлая тема</figcaption></figure>
+      <figure class="shot"><img src="screenshots/09-den-svetly.png" alt="День — светлая тема"><figcaption>День · светлая тема</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section id="compare">
+  <div class="wrap">
+    <h2>Чем мы отличаемся</h2>
+    <p class="sub">Честное сравнение с популярными приложениями И Цзин</p>
+    <div class="table-scroll">
+    <table class="cmp">
+      <tr><th></th><th class="us">Living Oracle</th><th>Справочники И Цзин</th><th>Облачные приложения</th></tr>
+      <tr><td>Персональный образ каждого дня</td><td class="us yes">Да — из даты и карты рождения</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+      <tr><td>Карта рождения: столпы, архетип, циклы</td><td class="us yes">Полная, с циклами удачи</td><td class="no">Нет</td><td>Частично, за подпиской</td></tr>
+      <tr><td>Паттерны: зеркало ваших вопросов</td><td class="us yes">Да</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+      <tr><td>Ручной ввод бросков настоящих монет</td><td class="us yes">Да</td><td>У некоторых</td><td>У некоторых</td></tr>
+      <tr><td>Работа без интернета</td><td class="us yes">100% — нет даже разрешения</td><td>В основном да</td><td class="no">Нет, нужен аккаунт</td></tr>
+      <tr><td>Реклама и подписки</td><td class="us yes">Нет и не будет</td><td>Часто реклама</td><td>Подписка $30–70/год</td></tr>
+      <tr><td>Размер</td><td class="us yes">1.2 МБ</td><td>5–40 МБ</td><td>130–200 МБ</td></tr>
+      <tr><td>Язык</td><td class="us yes">Русский, нативный, единый стиль «вы»</td><td>Английский, машинный перевод</td><td>Английский</td></tr>
+      <tr><td>Полные тексты Вильгельма</td><td class="us no">Нет — свой голос, короче и живее</td><td class="yes">Да</td><td class="yes">Да</td></tr>
+    </table>
+    </div>
+    <p style="text-align:center; margin-top:26px; font-size:16px; color:var(--ink-soft); font-style:italic;">
+      Последняя строка — честный минус: если вам нужны академические переводы со всеми комментариями, берите справочник.<br>
+      Если нужен живой спутник на каждый день — это мы.
+    </p>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="dark" id="story">
+  <div class="wrap">
+    <h2>Откуда это взялось</h2>
+    <p class="sub">Подоплёка</p>
+    <div class="story">
+      <p class="drop">Living Oracle родился не как продукт, а как практика. Сначала — настольная версия для себя: карта рождения, циклы, ежедневные образы. Потом стало ясно, что утренний взгляд в зеркало дня нужен не за столом, а в кармане — до первой чашки чая.</p>
+      <p>Приложение выросло из уважения к первоисточнику. Вероятности линий — не «случайное число», а точная математика стеблей тысячелистника: старая инь выпадает втрое реже молодого яна, и это меняет всё. Столпы судьбы считаются по солнечной календарии цзяцзы, а не по упрощённым таблицам. Тексты написаны заново, на живом русском, в едином уважительном регистре — потому что Оракул три тысячи лет говорил с людьми серьёзно, и не собирается разучиваться.</p>
+      <blockquote>«И Цзин не предсказывает будущее.<br>Он делает вас видимым для самого себя —<br>а дальше вы решаете сами».</blockquote>
+      <p>Поэтому здесь нет серверов, аккаунтов и аналитики. Всё, что вы спрашиваете у Оракула, остаётся между вами и никем больше — даже мы этого не видим и не хотим видеть. Приложение весит один мегабайт и не просит ничего, кроме права разбудить себя утром, чтобы напомнить: день начался, вот его образ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section class="dark dl" id="download" style="border-top:1px solid rgba(168,132,46,.25)">
+  <div class="wrap">
+    <h2>Скачать</h2>
+    <p class="sub">Android 8.0 и новее · 1.2 МБ · установка из APK</p>
+    <a class="btn" href="https://github.com/romelo2000/living-oracle/releases/latest/download/LivingOracle-1.0-release.apk">
+      Living Oracle 1.0
+      <span class="small">скачать APK · 1.2 МБ</span>
+    </a>
+    <div class="ver">версия 1.0 · декабрь 2025 · подписано релизным ключом</div>
+    <p class="reqs">
+      <b>Как установить:</b> скачайте APK на телефон → откройте файл → разрешите установку из этого источника.<br>
+      Приложение скоро появится в RuStore — там обновления будут приходить сами.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p><span class="zh">易經</span> Living Oracle · MATOKA · 2025</p>
+  <p style="margin-top:8px">
+    <a href="https://github.com/romelo2000/living-oracle">GitHub</a> ·
+    <a href="PRIVACY.md">Политика конфиденциальности</a> ·
+    <a href="https://github.com/romelo2000/living-oracle/releases">Все версии</a>
+  </p>
+  <p style="margin-top:12px; opacity:.6">Приложение не предсказывает будущее и не заменяет советы специалистов.<br>Это способ самонаблюдения и работа с культурным наследием.</p>
+</footer>
+
+</body>
+</html>
